@@ -25,7 +25,8 @@ class ConBanda {
     var nombre = nombre
     var costoBanda = costoBanda
     var calidad = 5 + costoBanda
-    var m2 = 10 * costoBanda
+    var metrosocupados = 10 * costoBanda
+    var participantes.add(ConBanda.new(nombre, costoBanda))
   }
 }
 
@@ -41,6 +42,7 @@ class Grupos {
     var integrantes = integrantes
     var calidad = 2 * integrantes.size()
     var metrosocupados = integrantes.map((x) => x.size()).sum()
+    var participantes.add(Grupos.new(nombre, costoBanda))
   }
 }
 
@@ -54,7 +56,91 @@ class solitarios{
     var nombre = nombre
     const calidad = 5
     var metrosocupados = metrosocupados
+    var participantes.add(solitarios.new(nombre, costoBanda))
   }
 }
 
-// otras clsaes
+// otra clsae
+Class ...
+//
+
+//agrego a taylor Swift
+
+ConBanda.new("Taylor Swift", 1)
+
+//agrego a Morat
+Grupos.new("Morat", ["Juan", "Pablo", "Simón", "Martín"])
+
+//agrego a Silvio Rodriguez
+solitarios.new("Silvio Rodriguez", 1)
+
+/* 
+El objetivo central es obtener el ganador del certámen, que es el participante que más puntaje reciba del jurado. 
+Los artistas actúan un el escenario del programa, que tiene en principio una superficie de 20 m2.
+Cualquier artista tienen que poder inscribirse como participante del programa y darse de baja en cualquier momento. La composición del jurado también puede cambiar, pero cuando lo hace se van todos los que estaban y entran todos integrantes nuevos.
+*/
+
+//defino al ganador
+
+object ganador {
+  var ganador
+  var jurado = []
+  var participantes = []
+  var puntaje
+  
+  method decidir ganador(){
+    participantes.map((x) => { jurado.map((y) => falta aca seguir )) }
+    
+    
+  }
+  
+
+  
+}
+
+//defino al jurado
+object jurado {
+  var jurados = []
+  method agregarjurado(j1,j2,j3,j4,j5){
+    jurados.clear()
+    jurados.add(j1)
+    jurados.add(j2)
+    jurados.add(j3)
+    jurados.add(j4)
+    jurados.add(j5)
+  }
+}
+//alta y baja de los participantes
+object participantes {
+  var participantes = []
+  
+  method alta(participante) {
+    participantes.add(participante)
+  }
+  
+  method baja(participante) {
+    participantes.remove(participante)
+  }
+  
+  method listado() {
+    return participantes
+  }
+}
+
+//"Por ejemplo, hay un tal "Mozart" que tiene 10 como tope."
+object j1 {
+  method puntuar(participante) {
+    // lógica para puntuar al participante
+    participante.map(x => {
+      var puntaje = (2 * x.calidad).min(10)
+      return puntaje
+    })
+    
+  }
+}
+object j2 {
+  method puntuar(participante) {
+    // lógica para puntuar al participante
+    
+  }
+}
