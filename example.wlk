@@ -1,146 +1,192 @@
-/* participantes: 
+object escenario {
+  var metrostotales = 20
+  method tamaño() {
+    return metrostotales
+  }
+  method cambiarTamaño(nuevoTamaño) {
+    metrostotales = nuevoTamaño
+  }
+}
+//creo los objetos de los participantes inciales
+object taylor{
+  var energia = 0
+  var costo = 1
+    method calidadMusical() = 5 + costo
+    method ocupacionEscenario() = 10* costo
+    method ensayar() {
+      costo = costo*2
+    }
+}
 
-clases a crear: (creo que deberian ser clases , porque podría ir mas de 1 artista por tipo)
-- con banda: Es un artista que viene acompañado de su banda, que puede ser costosa.
-  La  calidad es 5 más el costo de su banda. Ocupa tantos m2 como 10 veces el costo de su banda. Por ejemplo, está Taylor Swift, cuya banda inicialmente cuesta 1.
+object morat{
+  var integrantes = ['juan','pablo','simon','martin']
+  method calidadMusical()=integrantes.size()*2
 
-- Grupos: Son grupos formados por varios músicos, de los que sólo se conoce su nombre.
-  Su calidad musical es el doble de la cantidad de integrantes. El lugar que ocupa son los m2 equivalentes a la sumatoria del largo de los nombres de los integrantes. Por ejemplo, está Morat, formado por Juan, Pablo, Simón y Martín.
+  method ocupacionEscenario()= integrantes.map({nombre => nombre.length()}).sum()
 
-- Solitarios: Son artistas que hacen solos su show.
-  Su calidad es siempre 10 y el lugar que ocupan si bien puede ser diferente entre un artista y otro, nunca cambia. Por ejemplo, está Silvio Rodriguez, que ocupa 1m2 de escenario.
+  method ensayar(){
+    integrantes=integrantes.filter({nombre => nombre.length()<=5})
+  }
+  var energia =0
+}
+object silvio{
+  method calidadMusical()=10
+  method ocupacionEscenario()=1
+  method ensayar(){
+    //no le afecta
+  }
+  var energia =0
+}
+object djtotote {
+    var energia = 3
+    method calidadMusical() = 7 + energia
+    method ocupacionEscenario() = 3
+    method ensayar() {
+        energia = energia + 1
+    }
+}
 
-- Otros: Inventa tu estilo de músico favorito. Va a participar del programa, 
-  debe hacerlo a su manera.
-*/
 
-// clase con banda
+// Clases para participantes
 class ConBanda {
-  var nombre 
-  var costoBanda
-  var calidad
-  var metrosocupados 
-
-  new(nombre, costoBanda) {
-    var nombre = nombre
-    var costoBanda = costoBanda
-    var calidad = 5 + costoBanda
-    var metrosocupados = 10 * costoBanda
-    var participantes.add(ConBanda.new(nombre, costoBanda))
-  }
+    var costo
+    var energia = 0
+    method init(costoInicial) {
+        costo = costoInicial
+    }
+    method calidadMusical() = 5 + costo
+    method ocupacionEscenario() = 10 * costo
+    method ensayar() {
+        costo = costo * 2
+    }
 }
 
-// clase grupos
-class Grupos {
-  var nombre
-  var integrantes = []
-  var calidad
-  var metrosocupados
-
-  new(nombre, integrantes) {
-    var nombre = nombre
-    var integrantes = integrantes
-    var calidad = 2 * integrantes.size()
-    var metrosocupados = integrantes.map((x) => x.size()).sum()
-    var participantes.add(Grupos.new(nombre, costoBanda))
-  }
+class Grupo {
+    var integrantes
+    var energia = 0
+    method init(integrantesIniciales) {
+        integrantes = integrantesIniciales
+    }
+    method calidadMusical() = integrantes.size() * 2
+    method ocupacionEscenario() = integrantes.map({nombre => nombre.length()}).sum()
+    method ensayar() {
+        integrantes = integrantes.filter({nombre => nombre.length() <= 5})
+    }
 }
 
-// clase solitarios
-class solitarios{
-  var nombre
-  const calidad
-  var metrosocupados
-  
-  new(nombre,metrosocupados){
-    var nombre = nombre
-    const calidad = 5
-    var metrosocupados = metrosocupados
-    var participantes.add(solitarios.new(nombre, costoBanda))
-  }
-}
-
-// otra clsae
-Class ...
-//
-
-//agrego a taylor Swift
-
-ConBanda.new("Taylor Swift", 1)
-
-//agrego a Morat
-Grupos.new("Morat", ["Juan", "Pablo", "Simón", "Martín"])
-
-//agrego a Silvio Rodriguez
-solitarios.new("Silvio Rodriguez", 1)
-
-/* 
-El objetivo central es obtener el ganador del certámen, que es el participante que más puntaje reciba del jurado. 
-Los artistas actúan un el escenario del programa, que tiene en principio una superficie de 20 m2.
-Cualquier artista tienen que poder inscribirse como participante del programa y darse de baja en cualquier momento. La composición del jurado también puede cambiar, pero cuando lo hace se van todos los que estaban y entran todos integrantes nuevos.
-*/
-
-//defino al ganador
-
-object ganador {
-  var ganador
-  var jurado = []
-  var participantes = []
-  var puntaje
-  
-  method decidir ganador(){
-    participantes.map((x) => { jurado.map((y) => falta aca seguir )) }
+class Solitario {
+    var nombre
+    var espacio
+    var energia = 0
+    method iniciar(nombreiniciar, espacioiniciar) {
+        nombre = nombreiniciar
+        espacio = espacioiniciar
+    }
+    method calidadMusical() = 10
+    method ocupacionEscenario() = 1
+    method ensayar() {
+        // No le afecta
+    }
     
-    
-  }
-  
-
-  
 }
 
-//defino al jurado
-object jurado {
-  var jurados = []
-  method agregarjurado(j1,j2,j3,j4,j5){
-    jurados.clear()
-    jurados.add(j1)
-    jurados.add(j2)
-    jurados.add(j3)
-    jurados.add(j4)
-    jurados.add(j5)
-  }
-}
-//alta y baja de los participantes
-object participantes {
-  var participantes = []
-  
-  method alta(participante) {
-    participantes.add(participante)
-  }
-  
-  method baja(participante) {
-    participantes.remove(participante)
-  }
-  
-  method listado() {
-    return participantes
-  }
+// Jurados
+object mozart {
+    var tope = 10
+    method puntuar(participante) {
+        const puntos = participante.calidadMusical() * 2
+        if (puntos > tope) {
+            return tope
+        } else {
+            return puntos
+        }
+    }
+    method ajuste() {
+        tope = tope - 2
+    }
 }
 
-//"Por ejemplo, hay un tal "Mozart" que tiene 10 como tope."
-object j1 {
+object anuel {
+  var animo = "entusiasmado"
+  var entusiasmo = 3
   method puntuar(participante) {
-    // lógica para puntuar al participante
-    participante.map(x => {
-      var puntaje = (2 * x.calidad).min(10)
-      return puntaje
-    })
-    
+    const base = participante.ocupacionEscenario() * 0.1
+    var bonus = 0
+    if (animo == "enojado") {
+      bonus = 1
+    }
+    if (animo == "entusiasmado") {
+      bonus = entusiasmo
+    }
+    if (animo == "efusivo") {
+      bonus = 10
+    }
+    return base + bonus
+    }
+  method ajuste() {
+    if (animo == "entusiasmado") {
+      entusiasmo = entusiasmo - 1
+      }
+  }
+  method buenasNoticias() {
+    if (animo == "enojado") {
+      animo = "entusiasmado"
+        entusiasmo = 5
+    } 
+    else {
+      if (animo == "entusiasmado") {
+        animo = "efusivo"} 
+      else {
+        if (animo == "efusivo") {
+          animo = "enojado"
+        }
+      }
+    }
   }
 }
-object j2 {
+
+object juradoQueEsDJ {
   method puntuar(participante) {
-    // lógica para puntuar al participante
-    
+    return participante.energia() * 2
   }
+  method ajuste() {
+        // No le afecta
+    }
+}
+
+// Programa de talentos
+object programaTalentos {
+    var participantes = []
+    var jurados = []
+    var escenarioActual = escenario
+
+    method inscribir(participante) {
+        participantes = participantes.add(participante)
+    }
+    method baja(participante) {
+        participantes = participantes.filter({p => p != participante})
+    }
+    //se agregan como una lista ([j1,j2,j3])
+    method cambiarJurado(nuevos) {
+        jurados = jurados.clear()
+        jurados = jurados.add(nuevos)
+    }
+    method cambiarEscenario(nuevoTamaño) {
+        escenarioActual.cambiarTamaño(nuevoTamaño)
+    }
+    method puntaje(participante) {
+        return jurados.map({j => j.puntuar(participante)}).sum()
+    }
+    method ganador() {
+        return participantes.max({c => participantes.puntaje(c)})
+    }
+    method ensayoGeneral() {
+        participantes.forEach({p => p.ensayar()})
+    }
+    method ajusteJurado() {
+        jurados.forEach({j => j.ajuste()})
+    }
+    method buenasNoticias(jurado) {
+        jurados.forEach({j => j.buenasNoticias()})
+    }
 }
