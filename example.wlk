@@ -9,7 +9,10 @@ object escenario {
 }
 //creo los objetos de los participantes inciales
 object taylor{
-  var energia = 0
+    var energia=3
+    method energia(){
+      return energia
+    }
   var costo = 1
     method calidadMusical() = 5 + costo
     method ocupacionEscenario() = 10* costo
@@ -27,7 +30,10 @@ object morat{
   method ensayar(){
     integrantes=integrantes.filter({nombre => nombre.length()<=5})
   }
-  var energia =0
+  var energia=0
+  method energia(){
+    return energia
+  }
 }
 object silvio{
   method calidadMusical()=10
@@ -35,10 +41,16 @@ object silvio{
   method ensayar(){
     //no le afecta
   }
-  var energia =0
+  var energia=0
+  method energia(){
+    return energia
+  }
 }
 object djtotote {
-    var energia = 3
+    var energia=3
+    method energia(){
+      return energia
+    }
     method calidadMusical() = 7 + energia
     method ocupacionEscenario() = 3
     method ensayar() {
@@ -51,7 +63,10 @@ object djtotote {
 class ConBanda {
     var costo
     var energia = 0
-    method init(costoInicial) {
+    method energia(){
+      return energia
+    }
+    method iniciar(costoInicial) {
         costo = costoInicial
     }
     method calidadMusical() = 5 + costo
@@ -64,7 +79,10 @@ class ConBanda {
 class Grupo {
     var integrantes
     var energia = 0
-    method init(integrantesIniciales) {
+    method energia(){
+      return energia
+    }
+    method iniciar(integrantesIniciales) {
         integrantes = integrantesIniciales
     }
     method calidadMusical() = integrantes.size() * 2
@@ -75,9 +93,12 @@ class Grupo {
 }
 
 class Solitario {
-    var nombre
-    var espacio
+    var nombre = ""
+    var espacio = 0
     var energia = 0
+    method energia(){
+      return energia
+    }
     method iniciar(nombreiniciar, espacioiniciar) {
         nombre = nombreiniciar
         espacio = espacioiniciar
@@ -154,6 +175,19 @@ object juradoQueEsDJ {
     }
 }
 
+object juradoNuevo1 {
+  method puntuar(participante) { return participante.calidadMusical() * 2 }
+  method ajuste() { }
+}
+object juradoNuevo2 {
+  method puntuar(participante) { return participante.energia() + 5 }
+  method ajuste() { }
+}
+object juradoNuevo3 {
+  method puntuar(participante) { return participante.ocupacionEscenario() }
+  method ajuste() { }
+}
+
 // Programa de talentos
 object programaTalentos {
     var participantes = []
@@ -161,15 +195,15 @@ object programaTalentos {
     var escenarioActual = escenario
 
     method inscribir(participante) {
-        participantes = participantes.add(participante)
+        participantes.add(participante)
     }
     method baja(participante) {
         participantes = participantes.filter({p => p != participante})
     }
     //se agregan como una lista ([j1,j2,j3])
     method cambiarJurado(nuevos) {
-        jurados = jurados.clear()
-        jurados = jurados.add(nuevos)
+        jurados.clear()
+        nuevos.forEach({j => jurados.add(j)})
     }
     method cambiarEscenario(nuevoTamaño) {
         escenarioActual.cambiarTamaño(nuevoTamaño)
@@ -178,7 +212,7 @@ object programaTalentos {
         return jurados.map({j => j.puntuar(participante)}).sum()
     }
     method ganador() {
-        return participantes.max({c => participantes.puntaje(c)})
+        return participantes.max({c => programaTalentos.puntaje(c)})
     }
     method ensayoGeneral() {
         participantes.forEach({p => p.ensayar()})
