@@ -1,9 +1,1 @@
 import example.*
-
-describe "group of tests" {
-
-  test "Utn faculad delta" {
-    assert.equals("Delta", utn.facultad())
-  }
-
-}

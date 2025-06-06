@@ -57,8 +57,6 @@ object djtotote {
         energia = energia + 1
     }
 }
-
-
 // Clases para participantes
 class ConBanda {
     var costo
@@ -212,7 +210,11 @@ object programaTalentos {
         return jurados.map({j => j.puntuar(participante)}).sum()
     }
     method ganador() {
-        return participantes.max({c => programaTalentos.puntaje(c)})
+        if (participantes.isEmpty()) {
+            return "No hay nadie inscripto"
+        } else {
+            return participantes.max({c => programaTalentos.puntaje(c)})
+        }
     }
     method ensayoGeneral() {
         participantes.forEach({p => p.ensayar()})
