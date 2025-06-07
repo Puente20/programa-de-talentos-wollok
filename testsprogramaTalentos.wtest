@@ -1,0 +1,191 @@
+import programaTalentos.*
+
+describe "tests del escenario" {
+  test "el escenario tiene tamaño inicial de 20 metros" {
+    assert.equals(20, escenario.tamaño())
+  }
+  
+  test "se puede cambiar el tamaño del escenario" {
+    escenario.cambiarTamaño(30)
+    assert.equals(30, escenario.tamaño())
+  }
+}
+
+describe "tests de Taylor" {
+  test "tiene energía inicial de 3" {
+    assert.equals(3, taylor.energia())
+  }
+  
+  test "tiene calidad musical inicial de 6" {
+    assert.equals(6, taylor.calidadMusical())
+  }
+  
+  test "ocupa 10 metros del escenario inicialmente" {
+    assert.equals(10, taylor.ocupacionEscenario())
+  }
+  
+  test "al ensayar duplica el costo de su banda" {
+    taylor.ensayar()
+    assert.equals(12, taylor.calidadMusical())
+    assert.equals(20, taylor.ocupacionEscenario())
+  }
+}
+
+describe "tests de Morat" {
+  test "tiene 4 integrantes inicialmente" {
+    assert.equals(4, morat.integrantes.size())
+  }
+  
+  test "tiene calidad musical inicial de 8" {
+    assert.equals(8, morat.calidadMusical())
+  }
+  
+  test "ocupa 18 metros del escenario inicialmente" {
+    assert.equals(18, morat.ocupacionEscenario())
+  }
+  
+  test "al ensayar elimina integrantes con nombres largos" {
+    morat.ensayar()
+    assert.equals(3, morat.integrantes.size())
+    assert.equals(6, morat.calidadMusical())
+  }
+}
+
+describe "tests de Silvio" {
+  test "tiene calidad musical constante de 10" {
+    assert.equals(10, silvio.calidadMusical())
+  }
+  
+  test "ocupa 1 metro del escenario" {
+    assert.equals(1, silvio.ocupacionEscenario())
+  }
+  
+  test "el ensayo no lo afecta" {
+    silvio.ensayar()
+    assert.equals(10, silvio.calidadMusical())
+    assert.equals(1, silvio.ocupacionEscenario())
+  }
+}
+
+describe "tests de DJ Totote" {
+  test "tiene energía inicial de 3" {
+    assert.equals(3, djtotote.energia())
+  }
+  
+  test "tiene calidad musical inicial de 10" {
+    assert.equals(10, djtotote.calidadMusical())
+  }
+  
+  test "ocupa 3 metros del escenario" {
+    assert.equals(3, djtotote.ocupacionEscenario())
+  }
+  
+  test "al ensayar aumenta su energía" {
+    djtotote.ensayar()
+    assert.equals(4, djtotote.energia())
+    assert.equals(11, djtotote.calidadMusical())
+  }
+}
+
+describe "tests de Mozart" {
+  test "tiene tope inicial de 10" {
+    assert.equals(10, mozart.tope)
+  }
+  
+  test "puntúa a Taylor con tope de 10" {
+    assert.equals(10, mozart.puntuar(taylor))
+  }
+  
+  test "puntúa a Silvio con tope de 10" {
+    assert.equals(10, mozart.puntuar(silvio))
+  }
+  
+  test "al ajustarse reduce su tope" {
+    mozart.ajuste()
+    assert.equals(8, mozart.tope)
+  }
+}
+
+describe "tests de Anuel" {
+  test "está entusiasmado inicialmente" {
+    assert.equals("entusiasmado", anuel.animo)
+  }
+  
+  test "tiene entusiasmo inicial de 3" {
+    assert.equals(3, anuel.entusiasmo)
+  }
+  
+  test "puntúa a Morat con bonus por estar entusiasmado" {
+    assert.equals(4.0, anuel.puntuar(morat))
+  }
+  
+  test "al ajustarse reduce su entusiasmo" {
+    anuel.ajuste()
+    assert.equals(2, anuel.entusiasmo)
+  }
+  
+  test "con buenas noticias cambia a efusivo" {
+    anuel.buenasNoticias()
+    assert.equals("efusivo", anuel.animo)
+  }
+}
+
+describe "tests del jurado DJ" {
+  test "puntúa basado en la energía" {
+    assert.equals(6, juradoQueEsDJ.puntuar(djtotote))
+  }
+  
+  test "el ajuste no lo afecta" {
+    juradoQueEsDJ.ajuste()
+    assert.equals(6, juradoQueEsDJ.puntuar(djtotote))
+  }
+}
+
+describe "tests del programa de talentos" {
+  test "puede inscribir participantes" {
+    programaTalentos.inscribir(taylor)
+    programaTalentos.inscribir(morat)
+    assert.equals(2, programaTalentos.participantes.size())
+  }
+  
+  test "puede dar de baja participantes" {
+    programaTalentos.inscribir(taylor)
+    programaTalentos.baja(taylor)
+    assert.equals(0, programaTalentos.participantes.size())
+  }
+  
+  test "puede cambiar el jurado" {
+    programaTalentos.cambiarJurado([mozart, anuel])
+    assert.equals(2, programaTalentos.jurados.size())
+  }
+  
+  test "calcula puntaje total de un participante" {
+    programaTalentos.inscribir(taylor)
+    programaTalentos.cambiarJurado([mozart, anuel])
+    assert.equals(14.0, programaTalentos.puntaje(taylor))
+  }
+  
+  test "encuentra al ganador" {
+    programaTalentos.inscribir(taylor)
+    programaTalentos.inscribir(silvio)
+    programaTalentos.cambiarJurado([mozart])
+    assert.equals(silvio, programaTalentos.ganador())
+  }
+  
+  test "ensayo general afecta a todos los participantes" {
+    programaTalentos.inscribir(taylor)
+    programaTalentos.inscribir(morat)
+    programaTalentos.ensayoGeneral()
+    assert.equals(12, taylor.calidadMusical())
+    assert.equals(6, morat.calidadMusical())
+  }
+  
+  test "ajuste de jurado afecta a todos los jurados" {
+    programaTalentos.cambiarJurado([mozart, anuel])
+    programaTalentos.ajusteJurado()
+    assert.equals(8, mozart.tope)
+    assert.equals(2, anuel.entusiasmo)
+  }
+}
+
+
