@@ -46,3 +46,6 @@ Hacer tests del puntaje de algún integrante del jurado y del ganador del progra
 Inicialmente
 Luego de un ensayo general
 Luego de los eventos especiales
+
+
+//

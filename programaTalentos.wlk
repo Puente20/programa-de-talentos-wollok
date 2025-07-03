@@ -226,3 +226,5 @@ object programaTalentos {
         jurados.forEach({j => j.buenasNoticias()})
     }
 }
+
+// //
