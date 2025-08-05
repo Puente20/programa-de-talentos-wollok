@@ -22,38 +22,29 @@ class JuradoCalidadMusical inherits Jurado{
 class Juradousoescenario inherits Jurado{
   var animo
   var nivelEntusiasmo
-  method bonus() {
-    if (animo == "enojado") return 1
-    else if (animo == "entusiasmado") return nivelEntusiasmo
-    else if (animo == "efusivo") return 10
-    else return 
-  }
   override method valorar(artista) {
     var porcentajeOcupacion = artista.ocupacionEscenario() / escenario.tamaño() * 100
     return (porcentajeOcupacion / 10) + self.bonus()
   }
-  method ajuste() {
-    if (animo == "entusiasmado") {
-      nivelEntusiasmo = nivelEntusiasmo - 1
-     }
-     // Si está enojado, no hace nada
   }
-  method buenasNoticias() {
-    if (animo == "enojado") {
-      animo = "entusiasmado"
-      nivelEntusiasmo = 5
-    } 
-    else {
-      if (animo == "entusiasmado") {
-        animo = "efusivo"} 
-      else {
-        if (animo == "efusivo") {
-          animo = "enojado"
-        }
-      }
-    }
+class EstadoDeAnimo {
+  method bonus(nivelEntusiasmo) {}
+  method ajuste(jurado) {}
+  method buenasNoticias(jurado) {}
+}
+object enojado inherits EstadoDeAnimo {
+  override method bonus(nivelEntusiasmo) = 1
+  override method ajuste(jurado) {
+    // No hace nada
   }
+  override method buenasNoticias(jurado) {
+    animo = "entusiasmado"
+    nivelEntusiasmo = 3
   }
+}
+
+
+
 object mozart inherits JuradoCalidadMusical(tope=10){
 }
 object beethoven inherits JuradoCalidadMusical(tope=20){
@@ -99,18 +90,17 @@ object morat inherits Grupo(integrantes = ["Juan", "Pablo", "Simón", "Martín"]
 }
 
 class Solitario inherits Participantes{
-    var espacioOcupado
+    var ocupacionEscenario
     var energia = 0
     method energia(){
       return energia
     }
     override method calidadMusical() = 10
-    override method ocupacionEscenario() = 1
     override method ensayar() {
         // No le afecta
     }
 }
-object silvio inherits Solitario(espacioOcupado=1){
+object silvio inherits Solitario(ocupacionEscenario=1){
 }
 class DJ inherits Participantes {
     var beatsPorMinuto
