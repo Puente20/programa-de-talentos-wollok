@@ -70,10 +70,6 @@ class Participantes{
 }
 class ConBanda inherits Participantes{
     var costo
-    var energia = 0
-    method energia(){
-      return energia
-    }
     override method calidadMusical() = 5 + costo
     override method ocupacionEscenario() = 10 * costo
     override method ensayar() {
@@ -85,10 +81,6 @@ object taylor inherits ConBanda(costo=1){
 
 class Grupo inherits Participantes{
     var integrantes
-    var energia = 0
-    method energia(){
-      return energia
-    } 
     override method calidadMusical() = integrantes.size() * 2
     override method ocupacionEscenario() = integrantes.map({nombre => nombre.length()}).sum()
     override method ensayar() {
@@ -100,11 +92,8 @@ object morat inherits Grupo(integrantes = ["Juan", "Pablo", "Simón", "Martín"]
 
 class Solitario inherits Participantes{
     var ocupacionEscenario
-    var energia = 0
-    method energia(){
-      return energia
-    }
     override method calidadMusical() = 10
+    override method ocupacionEscenario() = ocupacionEscenario
     override method ensayar() {
         // No le afecta
     }
@@ -123,6 +112,7 @@ class DJ inherits Participantes {
     override method ensayar() {
         beatsPorMinuto = beatsPorMinuto + 20
         luces = luces + 1
+        energia = energia + 5
     }
 }
 object marshmello inherits DJ(beatsPorMinuto=120, luces=5) {
