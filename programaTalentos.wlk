@@ -22,29 +22,38 @@ class JuradoCalidadMusical inherits Jurado{
 class Juradousoescenario inherits Jurado{
   var animo
   var nivelEntusiasmo
+  method bonus() {
+    if (animo == "enojado") return 1
+    else if (animo == "entusiasmado") return nivelEntusiasmo
+    else if (animo == "efusivo") return 10
+    else return 
+  }
   override method valorar(artista) {
     var porcentajeOcupacion = artista.ocupacionEscenario() / escenario.tamaño() * 100
     return (porcentajeOcupacion / 10) + self.bonus()
   }
+  method ajuste() {
+    if (animo == "entusiasmado") {
+      nivelEntusiasmo = nivelEntusiasmo - 1
+     }
+     // Si está enojado, no hace nada
   }
-class EstadoDeAnimo {
-  method bonus(nivelEntusiasmo) {}
-  method ajuste(jurado) {}
-  method buenasNoticias(jurado) {}
-}
-object enojado inherits EstadoDeAnimo {
-  override method bonus(nivelEntusiasmo) = 1
-  override method ajuste(jurado) {
-    // No hace nada
+  method buenasNoticias() {
+    if (animo == "enojado") {
+      animo = "entusiasmado"
+      nivelEntusiasmo = 5
+    } 
+    else {
+      if (animo == "entusiasmado") {
+        animo = "efusivo"} 
+      else {
+        if (animo == "efusivo") {
+          animo = "enojado"
+        }
+      }
+    }
   }
-  override method buenasNoticias(jurado) {
-    animo = "entusiasmado"
-    nivelEntusiasmo = 3
   }
-}
-
-
-
 object mozart inherits JuradoCalidadMusical(tope=10){
 }
 object beethoven inherits JuradoCalidadMusical(tope=20){
