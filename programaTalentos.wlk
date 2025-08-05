@@ -11,7 +11,7 @@ class Jurado{
   method valorar(artista){}
 }
 class JuradoCalidadMusical inherits Jurado{
-  var tope
+  var property tope
   override method valorar(artista) {
     return (2 * artista.calidadMusical()).min(tope)
   }
@@ -20,13 +20,13 @@ class JuradoCalidadMusical inherits Jurado{
   }
 }
 class Juradousoescenario inherits Jurado{
-  var animo
-  var nivelEntusiasmo
+  var property animo
+  var property nivelEntusiasmo
   method bonus() {
     if (animo == "enojado") return 1
     else if (animo == "entusiasmado") return nivelEntusiasmo
     else if (animo == "efusivo") return 10
-    else return 
+    else return 0
   }
   override method valorar(artista) {
     var porcentajeOcupacion = artista.ocupacionEscenario() / escenario.tamaño() * 100
@@ -45,7 +45,8 @@ class Juradousoescenario inherits Jurado{
     } 
     else {
       if (animo == "entusiasmado") {
-        animo = "efusivo"} 
+        animo = "efusivo"
+        nivelEntusiasmo = 10} 
       else {
         if (animo == "efusivo") {
           animo = "enojado"
@@ -101,21 +102,18 @@ class Solitario inherits Participantes{
 object silvio inherits Solitario(ocupacionEscenario=1){
 }
 class DJ inherits Participantes {
-    var beatsPorMinuto
-    var luces
-    var energia = 0
-    method energia() {
-        return energia
-    }
-    override method calidadMusical() = beatsPorMinuto / 10 + luces
+    var property beatsPorMinuto
+    var property luces
+    var property energia
+    override method calidadMusical() = beatsPorMinuto / 20 + luces
     override method ocupacionEscenario() = 3 + luces
     override method ensayar() {
-        beatsPorMinuto = beatsPorMinuto + 20
+        beatsPorMinuto = beatsPorMinuto + 5
         luces = luces + 1
-        energia = energia + 5
+        energia = energia + 3
     }
 }
-object marshmello inherits DJ(beatsPorMinuto=120, luces=5) {
+object marshmello inherits DJ(beatsPorMinuto=120, luces=5,energia=2) {
 }
 object programaTalentos {
     var participantes = []
