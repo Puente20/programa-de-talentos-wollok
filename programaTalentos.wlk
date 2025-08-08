@@ -19,7 +19,7 @@ class JuradoCalidadMusical inherits Jurado{
     tope=tope-2
   }
 }
-class Juradousoescenario inherits Jurado{
+class JuradoUsoEscenario inherits Jurado{
   var property animo
   var property nivelEntusiasmo
   method bonus() {
@@ -59,10 +59,10 @@ object mozart inherits JuradoCalidadMusical(tope=10){
 }
 object beethoven inherits JuradoCalidadMusical(tope=20){
 }
-object jackson inherits Juradousoescenario(animo="entusiasmado", nivelEntusiasmo=3){
+object jackson inherits JuradoUsoEscenario(animo="entusiasmado", nivelEntusiasmo=3){
 }
-const badBunny = new Juradousoescenario(animo="enojado", nivelEntusiasmo=1)
-const deiV = new Juradousoescenario(animo="efusivo", nivelEntusiasmo=10)
+const badBunny = new JuradoUsoEscenario(animo="enojado", nivelEntusiasmo=1)
+const deiV = new JuradoUsoEscenario(animo="efusivo", nivelEntusiasmo=10)
 const anuel = new JuradoCalidadMusical (tope=30)
 class Participantes{
     method calidadMusical() { }
@@ -144,7 +144,7 @@ object programaTalentos {
         if (participantes.isEmpty()) {
             return "No hay nadie inscripto"
         } else {
-            return participantes.max({c => programaTalentos.puntaje(c)})
+            return participantes.max({c => self.puntaje(c)})
         }
     }
     method ensayoGeneral() {
