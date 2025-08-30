@@ -16,53 +16,68 @@ class JuradoCalidadMusical inherits Jurado{
     return (2 * artista.calidadMusical()).min(tope)
   }
   method ajuste(){
-    tope=tope-2
+    tope-=2
   }
 }
 class JuradoUsoEscenario inherits Jurado{
   var property animo
-  var property nivelEntusiasmo
-  method bonus() {
-    if (animo == "enojado") return 1
-    else if (animo == "entusiasmado") return nivelEntusiasmo
-    else if (animo == "efusivo") return 10
-    else return 0
-  }
   override method valorar(artista) {
     var porcentajeOcupacion = artista.ocupacionEscenario() / escenario.tamaño() * 100
-    return (porcentajeOcupacion / 10) + self.bonus()
+    return (porcentajeOcupacion / 10) + animo.bonus()
   }
-  method ajuste() {
-    if (animo == "entusiasmado") {
-      nivelEntusiasmo = nivelEntusiasmo - 1
-     }
-     // Si está enojado, no hace nada
-  }
-  method buenasNoticias() {
-    if (animo == "enojado") {
-      animo = "entusiasmado"
-      nivelEntusiasmo = 5
-    } 
-    else {
-      if (animo == "entusiasmado") {
-        animo = "efusivo"
-        nivelEntusiasmo = 10} 
-      else {
-        if (animo == "efusivo") {
-          animo = "enojado"
-        }
-      }
+  method ajuste(){
+    if (animo.estaEntusiasmado()){
+      animo.bajarEntusiasmo()
     }
   }
+  method buenasNoticias(){
+    if(animo.estaEnojado()){
+      animo=entusiasmado
+      entusiasmado.cambiarEntusiasmo(5)
+    }
+    else if (animo.estaEntusiasmado()){
+      animo=efusivo
+    }
+    else if(animo.estaEfusivo()){
+      animo=enojado
+    }
   }
+}
+object enojado{
+  method estaEnojado()=true
+  method estaEntusiasmado()=false
+  method estaEfusivo()=false
+  method bonus()=1
+}
+object entusiasmado{
+  var property nivelEntusiasmo=3
+  method cambiarEntusiasmo(nuevoNivel){
+    nivelEntusiasmo=nuevoNivel
+  }
+  method estaEntusiasmado()=true
+  method estaEfusivo()=false
+  method estaEnojado()=false
+  method bajarEntusiasmo(){
+    nivelEntusiasmo-=1
+    return nivelEntusiasmo
+  }
+  method bonus()=nivelEntusiasmo
+}
+object efusivo{
+  const nivelEntusiasmo=10
+  method estaEfusivo()=true
+  method estaEntusiasmado()=false
+  method estaEnojado()=false
+  method bonus()=2*nivelEntusiasmo
+}
 object mozart inherits JuradoCalidadMusical(tope=10){
 }
 object beethoven inherits JuradoCalidadMusical(tope=20){
 }
-object jackson inherits JuradoUsoEscenario(animo="entusiasmado", nivelEntusiasmo=3){
+object jackson inherits JuradoUsoEscenario(animo=entusiasmado){
 }
-const badBunny = new JuradoUsoEscenario(animo="enojado", nivelEntusiasmo=1)
-const deiV = new JuradoUsoEscenario(animo="efusivo", nivelEntusiasmo=10)
+const badBunny = new JuradoUsoEscenario(animo=enojado)
+const deiV = new JuradoUsoEscenario(animo=efusivo)
 const anuel = new JuradoCalidadMusical (tope=30)
 class Participantes{
     method calidadMusical() { }

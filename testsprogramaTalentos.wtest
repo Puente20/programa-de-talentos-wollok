@@ -20,7 +20,7 @@ describe "tests del jurado" {
     assert.equals(3.5,jackson.valorar(silvio))
     assert.equals(20, anuel.valorar(silvio))
     assert.equals(11, badBunny.valorar(morat))
-    assert.equals(20, deiV.valorar(morat))
+    assert.equals(30, deiV.valorar(morat))
   }
   
   test "ajuste del jurado de calidad musical" {
@@ -30,18 +30,18 @@ describe "tests del jurado" {
   
   test "ajuste del jurado de uso de escenario" {
     jackson.ajuste()
-    assert.equals(2, jackson.nivelEntusiasmo())
+    assert.equals(2, jackson.animo().bonus())
   }
   
   test "buenas noticias cambian el ánimo del jurado de uso de escenario" {
     jackson.buenasNoticias()
-    assert.equals("efusivo", jackson.animo())
-    assert.equals(10, jackson.nivelEntusiasmo())
+    assert.equals(efusivo, jackson.animo())
+    assert.equals(20, jackson.animo().bonus())
   }
   test "ajuste del jurado de uso de escenario no cambia nada si está enojado" {
     badBunny.ajuste()
-    assert.equals("enojado", badBunny.animo())
-    assert.equals(1, badBunny.nivelEntusiasmo())
+    assert.equals(enojado, badBunny.animo())
+    assert.equals(1, badBunny.animo().bonus())
   }
   test "puntaje de todos los jurados luego de un ensayo general"{
     programaTalentos.inscribir(taylor)
@@ -53,7 +53,7 @@ describe "tests del jurado" {
     assert.equals(3.5,jackson.valorar(silvio))
     assert.equals(20, anuel.valorar(silvio))
     assert.equals(8, badBunny.valorar(morat))
-    assert.equals(17, deiV.valorar(morat))
+    assert.equals(27, deiV.valorar(morat))
   }
 }
 describe "tests de los participantes" {
