@@ -9,13 +9,14 @@ object escenario {
 }
 class Jurado{
   method valorar(artista){}
+  method ajuste(){}
 }
 class JuradoCalidadMusical inherits Jurado{
   var property tope
   override method valorar(artista) {
     return (2 * artista.calidadMusical()).min(tope)
   }
-  method ajuste(){
+  override method ajuste(){
     tope-=2
   }
 }
@@ -25,7 +26,7 @@ class JuradoUsoEscenario inherits Jurado{
     var porcentajeOcupacion = artista.ocupacionEscenario() / escenario.tamaño() * 100
     return (porcentajeOcupacion / 10) + animo.bonus()
   }
-  method ajuste(){
+  override method ajuste(){
     if (animo.estaEntusiasmado()){
       animo.bajarEntusiasmo()
     }
