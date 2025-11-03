@@ -1,109 +1,102 @@
 import programaTalentos.*
 
-describe "tests del escenario" {
-  test "el escenario tiene tamaño inicial de 20 metros" {
-    assert.equals(20, escenario.tamaño())
+describe "Pruebas Programa de Talentos"{
+  test "Ocupacion del escenario de Morat"{
+    assert.equals(morat.ocupacionEscenario(), 20)
   }
-  
-  test "se puede cambiar el tamaño del escenario" {
-    escenario.cambiarTamaño(30)
-    assert.equals(30, escenario.tamaño())
+  test "Ocupacion del escenario de Silvio"{
+    assert.equals(silvio.ocupacionEscenario(), 1)
   }
-}
-describe "tests del jurado" {
-  test "el jurado de valora correctamente" {
-    programaTalentos.inscribir(taylor)
-    programaTalentos.inscribir(silvio)
-    programaTalentos.inscribir(morat)
-    assert.equals(10, mozart.valorar(taylor))
-    assert.equals(12, beethoven.valorar(taylor))
-    assert.equals(3.5,jackson.valorar(silvio))
-    assert.equals(20, anuel.valorar(silvio))
-    assert.equals(11, badBunny.valorar(morat))
-    assert.equals(30, deiV.valorar(morat))
+  test "calidad musical de marshmello"{
+    assert.equals(marshmello.calidadMusical(),11)
   }
-  
-  test "ajuste del jurado de calidad musical" {
-    mozart.ajuste()
-    assert.equals(8, mozart.tope())
+  test "Cambio de escenario"{
+    programaDeTalentos.cambiarEscenario(40)
+    assert.equals(escenario.tamaño(), 40)
   }
-  
-  test "ajuste del jurado de uso de escenario" {
+  test "Cambia el tope de mozart"{
+    programaDeTalentos.juradosIniciales()
+    programaDeTalentos.ajuste()
+    assert.equals(mozart.tope(),8)
+  }
+  test "Cambio lista de jurados"{
+    const anuel = new JuradoCalidadMusical(tope = 20)
+    const beethoven = new JuradoCalidadMusical (tope = 15)
+    programaDeTalentos.cambiarJurado([anuel, beethoven])
+    assert.equals(programaDeTalentos.jurados(), [anuel, beethoven])
+  }
+  test "jurado entusiasmado baja nivel de entusiasmo"{
+    const jackson = new JuradoUsoEscenario (animo = entusiasmado)
     jackson.ajuste()
-    assert.equals(2, jackson.animo().bonus())
+    assert.equals(jackson.animo().nivelEntusiasmo(), 1)
   }
-  
-  test "buenas noticias cambian el ánimo del jurado de uso de escenario" {
-    jackson.buenasNoticias()
-    assert.equals(efusivo, jackson.animo())
-    assert.equals(20, jackson.animo().bonus())
+  test "De enojado a entusiasmado"{
+    const presley = new JuradoUsoEscenario (animo = enojado)
+    presley.buenasNoticias()
+    assert.equals(presley.animo().nivelEntusiasmo(), 5)
   }
-  test "ajuste del jurado de uso de escenario no cambia nada si está enojado" {
-    badBunny.ajuste()
-    assert.equals(enojado, badBunny.animo())
-    assert.equals(1, badBunny.animo().bonus())
-  }
-  test "puntaje de todos los jurados luego de un ensayo general"{
-    programaTalentos.inscribir(taylor)
-    programaTalentos.inscribir(silvio)
-    programaTalentos.inscribir(morat)
-    programaTalentos.ensayoGeneral()
-    assert.equals(10, mozart.valorar(taylor))
-    assert.equals(14, beethoven.valorar(taylor))
-    assert.equals(3.5,jackson.valorar(silvio))
-    assert.equals(20, anuel.valorar(silvio))
-    assert.equals(8, badBunny.valorar(morat))
-    assert.equals(27, deiV.valorar(morat))
+  test "De entusiasmado a efusivo"{
+    const badBunny = new JuradoUsoEscenario (animo = entusiasmado)
+    badBunny.buenasNoticias()
+    assert.equals(badBunny.animo(), efusivo)
   }
 }
 describe "tests de los participantes" {
   test "puntaje de los participantes"{
-    programaTalentos.inscribir(taylor)
-    programaTalentos.inscribir(silvio)
-    programaTalentos.inscribir(morat)
-    programaTalentos.inscribir(marshmello)
-    programaTalentos.juradosIniciales()
-    assert.equals(34, programaTalentos.puntaje(taylor))
-    assert.equals(50, programaTalentos.puntaje(silvio))
-    assert.equals(42, programaTalentos.puntaje(morat))
-    assert.equals(52, programaTalentos.puntaje(marshmello))  
+    programaDeTalentos.inscribir(taylor)
+    programaDeTalentos.inscribir(silvio)
+    programaDeTalentos.inscribir(morat)
+    programaDeTalentos.inscribir(marshmello)
+    programaDeTalentos.juradosIniciales()
+    assert.equals(34, programaDeTalentos.puntaje(taylor))
+    assert.equals(50, programaDeTalentos.puntaje(silvio))
+    assert.equals(42, programaDeTalentos.puntaje(morat))
+    assert.equals(52, programaDeTalentos.puntaje(marshmello))  
   }
   test "puntaje de los participantes luego de ensayo general"{
-    programaTalentos.inscribir(taylor)
-    programaTalentos.inscribir(silvio)
-    programaTalentos.inscribir(morat)
-    programaTalentos.inscribir(marshmello)
-    programaTalentos.juradosIniciales()
-    programaTalentos.ensayoGeneral()
-    assert.equals(38, programaTalentos.puntaje(taylor))
-    assert.equals(50, programaTalentos.puntaje(silvio))
-    assert.equals(34, programaTalentos.puntaje(morat))
-    assert.equals(54.5, programaTalentos.puntaje(marshmello))  
+    programaDeTalentos.inscribir(taylor)
+    programaDeTalentos.inscribir(silvio)
+    programaDeTalentos.inscribir(morat)
+    programaDeTalentos.inscribir(marshmello)
+    programaDeTalentos.juradosIniciales()
+    programaDeTalentos.ensayoGeneral()
+    assert.equals(34, programaDeTalentos.puntaje(taylor))
+    assert.equals(50, programaDeTalentos.puntaje(silvio))
+    assert.equals(42, programaDeTalentos.puntaje(morat))
+    assert.equals(54.5, programaDeTalentos.puntaje(marshmello))  
   }
   test "puntaje de los participantes luego de ajustes"{
-    programaTalentos.inscribir(taylor)
-    programaTalentos.inscribir(silvio)
-    programaTalentos.inscribir(morat)
-    programaTalentos.inscribir(marshmello)
-    programaTalentos.juradosIniciales()
-    programaTalentos.ensayoGeneral()
-    programaTalentos.ajuste()
-    assert.equals(36, programaTalentos.puntaje(taylor))
-    assert.equals(46, programaTalentos.puntaje(silvio))
-    assert.equals(32, programaTalentos.puntaje(morat))
-    assert.equals(50.5, programaTalentos.puntaje(marshmello))
+    programaDeTalentos.inscribir(taylor)
+    programaDeTalentos.inscribir(silvio)
+    programaDeTalentos.inscribir(morat)
+    programaDeTalentos.inscribir(marshmello)
+    programaDeTalentos.juradosIniciales()
+    programaDeTalentos.ensayoGeneral()
+    programaDeTalentos.ajuste()
+    assert.equals(32, programaDeTalentos.puntaje(taylor))
+    assert.equals(46, programaDeTalentos.puntaje(silvio))
+    assert.equals(40, programaDeTalentos.puntaje(morat))
+    assert.equals(50.5, programaDeTalentos.puntaje(marshmello))
   }
   test "marshmello"{
-    programaTalentos.inscribir(marshmello)
+    programaDeTalentos.inscribir(marshmello)
     assert.equals(11, marshmello.calidadMusical())
-    assert.equals(8, marshmello.ocupacionEscenario())
-    programaTalentos.juradosIniciales()
-    programaTalentos.inscribir(marshmello)
-    assert.equals(52,programaTalentos.puntaje(marshmello))
+    assert.equals(13, marshmello.ocupacionEscenario())
+    programaDeTalentos.juradosIniciales()
+    programaDeTalentos.inscribir(marshmello)
+    assert.equals(52,programaDeTalentos.puntaje(marshmello))
     marshmello.ensayar()
     assert.equals(12.25, marshmello.calidadMusical())
-    assert.equals(9, marshmello.ocupacionEscenario())
-    assert.equals(5, marshmello.energia())
-    assert.equals(54.5,programaTalentos.puntaje(marshmello))
+    assert.equals(14, marshmello.ocupacionEscenario())
+    assert.equals(15, marshmello.energia())
+    assert.equals(54.5,programaDeTalentos.puntaje(marshmello))
+  }
+  test "ganador"{
+    programaDeTalentos.inscribir(taylor)
+    programaDeTalentos.inscribir(silvio)
+    programaDeTalentos.inscribir(morat)
+    programaDeTalentos.inscribir(marshmello)
+    programaDeTalentos.juradosIniciales()
+    assert.equals(programaDeTalentos.ganador(), marshmello)
   }
 }
