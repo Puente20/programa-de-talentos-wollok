@@ -11,4 +11,4 @@ jobs:
         run: npm install -g wollok-ts-cli
 
       - name: Run tests
-        run: wollok-ts-cli test --skipValidations -p ./
+        run: wollok test --skipValidations -p ./
