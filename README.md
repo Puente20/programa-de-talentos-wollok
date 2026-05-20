@@ -63,3 +63,9 @@ Hacer tests del puntaje de algún integrante del jurado y del ganador del progra
 - Luego de un ensayo general
 - Luego de los eventos especiales
 
+### Integrantes
+
+1. Tomás Puente de la Fuente
+2. Martín Aristia
+3. Andrés Fonseca
+4. Tomás Vera
