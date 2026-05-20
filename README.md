@@ -35,7 +35,7 @@ En el programa hay un momento en el que se hace un ensayo general, en el que a t
 
 - Inventale una forma de ensayar a los otros artistas, que haga que cambie la valoración de algún posible integrante del jurado.
 
-## Eventos especiales
+### Eventos especiales
 
 Contemplar los siguientes eventos especiales que pueden suceder en el transcurso del programa:
 
